@@ -3,21 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SiMofer Kunst – Simone Schäfer</title>
+  <title>Simofer Kunst – Simone Schäfer</title>
   <style>
+    :root {
+      --petrol: #005F6A;
+      --petrol-dunkel: #00454d;
+      --rosegold: #d89b88;
+      --rosegold-hell: #f0c5b8;
+      --text-hell: #f8f5f2;
+      --karte-bg: #ffffff;
+      --bild-bg: #eef4f5;
+      --text-dunkel: #1e292b;
+      --text-gedaempft: #556468;
+      --rand: #d9e2e4;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.6;
-      color: #222;
-      background: #005F6A;
+      color: var(--text-hell);
+      background: var(--petrol);
     }
     header {
-      background: #ffffff;
-      border-bottom: 1px solid #e5e2dc;
+      background: var(--petrol-dunkel);
+      border-bottom: 2px solid var(--rosegold);
       padding: 18px 24px;
       position: sticky;
       top: 0;
+      z-index: 10;
     }
     .nav-wrap {
       max-width: 1000px;
@@ -28,18 +42,33 @@
       align-items: center;
       gap: 12px;
     }
-    .brand { font-size: 1.25rem; font-weight: bold; color: #111; text-decoration: none; }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--rosegold-hell);
+      text-decoration: none;
+    }
     nav a {
       margin-left: 18px;
       text-decoration: none;
-      color: #333;
+      color: var(--text-hell);
       font-weight: 500;
     }
-    nav a:hover { color: #005a9c; }
+    nav a:hover { color: var(--rosegold-hell); }
     main { max-width: 1000px; margin: 0 auto; padding: 40px 24px; }
     section { margin-bottom: 56px; }
-    h1 { font-size: 2rem; margin-bottom: 12px; }
-    h2 { font-size: 1.5rem; margin-bottom: 16px; border-bottom: 2px solid #e5e2dc; padding-bottom: 6px; }
+    h1 {
+      font-size: 2rem;
+      color: var(--rosegold-hell);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 1.5rem;
+      color: var(--text-hell);
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--rosegold);
+      padding-bottom: 6px;
+    }
     .galerie {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -47,15 +76,17 @@
       margin-top: 20px;
     }
     .karte {
-      background: #fff;
-      border: 1px solid #e5e2dc;
+      background: var(--karte-bg);
+      color: var(--text-dunkel);
+      border: 1px solid var(--rand);
+      border-top: 3px solid var(--rosegold);
       border-radius: 8px;
       padding: 14px;
     }
     .bild-box {
       width: 100%;
       height: 260px;
-      background: #f2efe9;
+      background: var(--bild-bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -68,14 +99,18 @@
       max-height: 100%;
       object-fit: contain;
     }
-    .titel { font-weight: bold; margin-bottom: 4px; }
-    .info { font-size: 0.92rem; color: #555; }
+    .titel {
+      font-weight: bold;
+      color: var(--petrol-dunkel);
+      margin-bottom: 4px;
+    }
+    .info { font-size: 0.92rem; color: var(--text-gedaempft); }
     footer {
-      background: #ffffff;
-      border-top: 1px solid #e5e2dc;
+      background: var(--petrol-dunkel);
+      border-top: 2px solid var(--rosegold);
       padding: 28px 24px;
       font-size: 0.9rem;
-      color: #444;
+      color: var(--text-hell);
     }
     .footer-wrap { max-width: 1000px; margin: 0 auto; }
   </style>
@@ -84,7 +119,7 @@
 
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="#start">SiMofer Kunst</a>
+      <a class="brand" href="#start">Simofer Kunst</a>
       <nav>
         <a href="#galerie">Galerie</a>
         <a href="#ueber-mich">Über mich</a>
@@ -96,7 +131,7 @@
   <main>
     <section id="start">
       <h1>Handgemachte Kunst & Gestaltungsangebote</h1>
-      <p>Willkommen bei <strong>SiMofer Kunst</strong> von Simone Schäfer aus Beverungen. Hier zeige ich ausgewählte Werke und Einblicke in mein künstlerisches Schaffen – übersichtlich und nicht mit KI erstellte Bilder.</p>
+      <p>Willkommen bei <strong>Simofer Kunst</strong> von Simone Schäfer aus Beverungen. Hier zeige ich ausgewählte Werke und Einblicke in mein künstlerisches Schaffen – übersichtlich und nicht mit KI erstellte Bilder.</p>
     </section>
 
     <section id="galerie">
@@ -104,7 +139,7 @@
       <div class="galerie">
         <div class="karte">
           <div class="bild-box">
-            <img src="Meerschweinchen.jpg.JPG" alt="Beispielwerk 1" />
+            <img src="Meerschweinchen.jpg.JPG" alt="Meerschweinchen" />
           </div>
           <div class="titel">Werk-Titel 1</div>
           <div class="info">Künstlerstifte Derwent Inktense und Chromaflow, DIN A3, 2026</div>
@@ -112,7 +147,7 @@
 
         <div class="karte">
           <div class="bild-box">
-            <img src="See-Aquarell.jpg.jpg" alt="Beispielwerk 2" />
+            <img src="See-Aquarell.jpg.jpg" alt="See in Aquarell" />
           </div>
           <div class="titel">Werk-Titel 2</div>
           <div class="info">Aquarellfarben van Gogh, DIN A5, 2026</div>
@@ -120,7 +155,7 @@
 
         <div class="karte">
           <div class="bild-box">
-            <img src="See-Monet.jpg.jpg" alt="Beispielwerk 3" />
+            <img src="See-Monet.jpg.jpg" alt="See inspiriert von Monet" />
           </div>
           <div class="titel">Werk-Titel 3</div>
           <div class="info">Kubistische Malkunst mit Derwent Chromaflow, DIN A3, 2026</div>
@@ -129,14 +164,14 @@
     </section>
 
     <section id="ueber-mich">
-      <h2>Über SiMofer Kunst</h2>
+      <h2>Über Simofer Kunst</h2>
       <p>Ich arbeite mit viel Freude an Farben, Formen und Strukturen – von Klassiker-Interpretationen über Mosaik- und Buntstiftarbeiten bis hin zu eigenen Motiven und kreativen Angeboten.</p>
     </section>
   </main>
 
   <footer id="kontakt">
     <div class="footer-wrap">
-      <p><strong>SiMofer Kunst – Simone Schäfer</strong></p>
+      <p><strong>Simofer Kunst – Simone Schäfer</strong></p>
       <p>Danziger Str. 63, 37688 Beverungen</p>
       <p>Telefon: 0151 42525656 · E-Mail: home@simofer-kunst.de</p>
     </div>
