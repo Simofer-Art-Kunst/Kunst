@@ -176,6 +176,21 @@
       <p>Telefon: 0151 42525656 · E-Mail: home@simofer-kunst.de</p>
     </div>
   </footer>
-
+<div id="lightbox" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:100;align-items:center;justify-content:center;padding:24px;">
+  <img id="lb-img" src="" alt="" style="max-width:92vw;max-height:85vh;object-fit:contain;border:2px solid #d89b88;border-radius:6px;" />
+</div>
+<script>
+  document.querySelectorAll('.bild-box img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', () => {
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-img').alt = img.alt;
+      document.getElementById('lightbox').style.display = 'flex';
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
+  });
+</script>
 </body>
 </html>
